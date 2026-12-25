@@ -155,10 +155,12 @@ export default function Home() {
           </article>
           <article className="ecosystem-card">
             <span className="mini-label">02 / OBJET CONNECTÉ</span>
-            <div className="device-icon box-icon"><span>Λ</span></div>
-            <h3>Le boîtier</h3>
-            <p>Un dispositif physique compact pour interagir avec votre intelligence personnelle.</p>
-            <span className="concept-tag">CONCEPT</span>
+            <div className="boitier-image-container">
+              <img src="/amyrel-website/images/amyrel-boitier.webp" alt="Boîtier officiel AMYREL" className="boitier-image" />
+            </div>
+            <h3>Le boîtier AMYREL</h3>
+            <p>Une intelligence personnelle qui prend forme dans un dispositif compact, élégant et connecté.</p>
+            <span className="concept-tag">CONCEPT EN DÉVELOPPEMENT</span>
           </article>
           <article className="ecosystem-card">
             <span className="mini-label">03 / IDENTITÉ VISUELLE</span>
@@ -237,3 +239,4 @@ export default function Home() {
     </main>
   );
 }
+
