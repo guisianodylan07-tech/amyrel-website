@@ -61,13 +61,12 @@ export default function Home() {
         </div>
 
         <div className="cell-stage" aria-label="Représentation de l'intelligence AMYREL">
-          <div className="cell-orbit orbit-one" />
-          <div className="cell-orbit orbit-two" />
-          <div className="cell-core">
-            <div className="cell-inner">
-              <span>Λ</span>
-            </div>
-          </div>
+          <img
+            className="cell-image"
+            src="/amyrel-website/amyrel-sphere.webp"
+            alt="Sphère lumineuse AMYREL avec le symbole Lambda"
+            draggable="false"
+/>
           <div className="cell-caption"><span className="status-dot" /> INTELLIGENCE EN ÉVOLUTION</div>
         </div>
         <div className="hero-bottom">
