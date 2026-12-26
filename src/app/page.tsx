@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+import Link from "next/link";
+import BoitierSimulator from "../components/BoitierSimulator";
 
 const sections = [
   {
@@ -153,15 +154,7 @@ export default function Home() {
             <p>Communiquer avec AMYREL, consulter ses informations et gérer ses préférences.</p>
             <span className="concept-tag">EN DÉVELOPPEMENT</span>
           </article>
-          <article className="ecosystem-card">
-            <span className="mini-label">02 / OBJET CONNECTÉ</span>
-            <div className="boitier-image-container">
-              <img src="/amyrel-website/images/amyrel-boitier.webp" alt="Boîtier officiel AMYREL" className="boitier-image" />
-            </div>
-            <h3>Le boîtier AMYREL</h3>
-            <p>Une intelligence personnelle qui prend forme dans un dispositif compact, élégant et connecté.</p>
-            <span className="concept-tag">CONCEPT EN DÉVELOPPEMENT</span>
-          </article>
+          <article className="ecosystem-card"><BoitierSimulator /></article>
           <article className="ecosystem-card">
             <span className="mini-label">03 / IDENTITÉ VISUELLE</span>
             <div className="device-icon cell-icon"><span>Λ</span></div>
@@ -239,4 +232,5 @@ export default function Home() {
     </main>
   );
 }
+
 
