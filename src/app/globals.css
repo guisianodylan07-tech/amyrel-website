@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -208,7 +208,7 @@ main { overflow: hidden; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
 
-/* Image du boîtier AMYREL */
+/* Image du boÃ®tier AMYREL */
 .boitier-image-container {
   width: 100%;
   margin: 25px 0;
@@ -569,7 +569,7 @@ main { overflow: hidden; }
   }
 }
 
-/* AMYREL — REFINEMENT DU BOITIER */
+/* AMYREL â€” REFINEMENT DU BOITIER */
 @media (min-width: 761px) {
   .simulator-layout {
     grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.7fr);
@@ -668,7 +668,7 @@ main { overflow: hidden; }
   }
 }
 
-/* AMYREL — PRESENTATION PHOTO */
+/* AMYREL â€” PRESENTATION PHOTO */
 .amyrel-product {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(230px, .7fr);
@@ -762,7 +762,7 @@ main { overflow: hidden; }
   }
 }
 
-/* AMYREL - illustration numérique */
+/* AMYREL - illustration numÃ©rique */
 .amyrel-digital-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(240px, .7fr);
@@ -1104,7 +1104,7 @@ button,
 
 /* AMYREL PREMIUM ANIMATIONS START */
 
-/* Apparition élégante au chargement */
+/* Apparition Ã©lÃ©gante au chargement */
 @keyframes amyrelFadeUp {
     from {
         opacity: 0;
@@ -1134,7 +1134,7 @@ button,
     }
 }
 
-/* Entrée du contenu principal */
+/* EntrÃ©e du contenu principal */
 .hero-content {
     animation: amyrelFadeUp 1s ease-out both;
 }
@@ -1179,7 +1179,7 @@ button,
         0 0 38px rgba(65, 130, 230, 0.12);
 }
 
-/* Logo et éléments bleus */
+/* Logo et Ã©lÃ©ments bleus */
 .brand-symbol,
 .box-icon span {
     animation: amyrelBluePulse 4s ease-in-out infinite;
@@ -1199,7 +1199,7 @@ a {
     transition: color 0.3s ease;
 }
 
-/* Accessibilité : respecter les préférences de mouvement */
+/* AccessibilitÃ© : respecter les prÃ©fÃ©rences de mouvement */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -1212,3 +1212,175 @@ a {
 }
 
 /* AMYREL PREMIUM ANIMATIONS END */
+
+
+/* AMYREL PREMIUM DESIGN START */
+
+/* Fond général */
+html {
+    scroll-behavior: smooth;
+    background: #050914;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(20, 72, 150, 0.16), transparent 38%),
+        radial-gradient(ellipse at 85% 35%, rgba(12, 45, 105, 0.13), transparent 40%),
+        linear-gradient(145deg, #050914 0%, #080e1c 48%, #050914 100%);
+    color: #edf3ff;
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Typographie */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.035em;
+    color: #f5f8ff;
+}
+
+h1 {
+    letter-spacing: -0.055em;
+}
+
+p {
+    line-height: 1.75;
+}
+
+/* Sections */
+.section {
+    position: relative;
+    padding-top: clamp(70px, 8vw, 110px);
+    padding-bottom: clamp(70px, 8vw, 110px);
+}
+
+/* Cartes effet verre dépoli */
+.feature-card,
+.ecosystem-card,
+.pillar {
+    background: linear-gradient(
+        145deg,
+        rgba(19, 34, 59, 0.72),
+        rgba(8, 17, 33, 0.78)
+    );
+    border: 1px solid rgba(126, 169, 231, 0.16);
+    border-radius: 20px;
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.feature-card:hover,
+.ecosystem-card:hover,
+.pillar:hover {
+    transform: translateY(-5px);
+    border-color: rgba(91, 157, 255, 0.42);
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.3),
+        0 0 28px rgba(35, 112, 225, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Boutons */
+.primary-button,
+.header-button {
+    font-family: 'Space Grotesk', sans-serif;
+    border-radius: 12px;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.primary-button {
+    box-shadow: 0 7px 25px rgba(24, 105, 230, 0.2);
+}
+
+.primary-button:hover,
+.header-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(35, 115, 235, 0.25);
+}
+
+/* Navigation */
+header,
+nav {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Éléments visuels */
+.brand,
+.footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.04em;
+}
+
+button {
+    transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+/* Sélection du texte */
+::selection {
+    background: rgba(42, 119, 231, 0.35);
+    color: #ffffff;
+}
+
+/* Défilement */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050914;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #263d60;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3c659b;
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+    .feature-card,
+    .ecosystem-card,
+    .pillar {
+        border-radius: 16px;
+    }
+
+    .section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* AMYREL PREMIUM DESIGN END */
