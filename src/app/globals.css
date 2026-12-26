@@ -900,3 +900,184 @@ main { overflow: hidden; }
     max-width: 100%;
   }
 }
+
+/* AMYREL FINAL DESIGN - VERSION UNIFIEE PC / MOBILE */
+.amyrel-simulator {
+  width: 100%;
+  padding: 75px 0;
+}
+
+.amyrel-final-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.amyrel-final-stage {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1.55 / 1;
+  max-width: 1150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 50% 45%, #303030 0%, #171717 55%, #090909 100%);
+  padding: 15px;
+}
+
+.amyrel-final-light {
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255,255,255,.07);
+  filter: blur(85px);
+  pointer-events: none;
+}
+
+.amyrel-final-device {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(94%, 850px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 25px 22px rgba(0,0,0,.4));
+}
+
+.amyrel-final-caption {
+  position: absolute;
+  bottom: 17px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 3px;
+  z-index: 2;
+}
+
+.amyrel-final-controls {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  text-align: center;
+}
+
+.amyrel-final-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.amyrel-final-buttons button {
+  min-width: 130px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  color: white;
+  background: #171717;
+  border: 1px solid #444;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.amyrel-final-buttons button.active {
+  border-color: white;
+  background: #292929;
+  box-shadow: 0 0 0 1px white;
+}
+
+.amyrel-swatch {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #888;
+}
+
+.amyrel-black { background: #080808; }
+.amyrel-white { background: #f5f5f5; }
+
+.amyrel-final-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.amyrel-final-selected span,
+.amyrel-final-controls small {
+  color: #999;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.amyrel-final-selected strong {
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.amyrel-final-controls p {
+  max-width: 440px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+@media (min-width: 761px) {
+  .amyrel-final-stage {
+    min-height: 0;
+    aspect-ratio: 1.75 / 1;
+    max-width: 1150px;
+  }
+
+  .amyrel-final-device {
+    width: min(92%, 900px);
+  }
+
+  .amyrel-final-controls {
+    gap: 19px;
+  }
+}
+
+@media (max-width: 760px) {
+  .amyrel-simulator {
+    padding: 45px 0;
+  }
+
+  .amyrel-final-layout {
+    gap: 22px;
+  }
+
+  .amyrel-final-stage {
+    aspect-ratio: 1.25 / 1;
+    border-radius: 16px;
+    padding: 5px;
+  }
+
+  .amyrel-final-device {
+    width: 100%;
+  }
+
+  .amyrel-final-caption {
+    bottom: 8px;
+    font-size: 7px;
+  }
+
+  .amyrel-final-controls {
+    gap: 15px;
+  }
+}
