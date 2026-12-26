@@ -10,7 +10,7 @@ export default function BoitierSimulator() {
   const shell = isBlack ? "#17191c" : "#f0f0ed";
   const shellLight = isBlack ? "#292d32" : "#ffffff";
   const shellDark = isBlack ? "#090a0c" : "#d5d7d6";
-  const logoColor = isBlack ? "#ffffff" : "#24272a";
+  const logoColor = "#79AEFF";
   const ledColor = isBlack ? "#b9e8ff" : "#83cfff";
 
   return (
@@ -136,42 +136,26 @@ export default function BoitierSimulator() {
             strokeLinecap="round"
           />
 
-          {/* Logo lumineux central */}
-          <g
-            transform="translate(0 3)"
-            filter={isBlack ? "url(#amyrel-glow)" : undefined}
-          >
+          {/* Logo bleu lumineux central */}
+          <g filter="url(#amyrel-glow)">
             <path
               d="M251 373 L320 226 L389 373"
               fill="none"
-              stroke={logoColor}
+              stroke="#79AEFF"
               strokeWidth="19"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
             />
             <path
               d="M277 320 L363 320"
               fill="none"
-              stroke={logoColor}
+              stroke="#79AEFF"
               strokeWidth="13"
-              strokeLinecap="round"
-              opacity="0.95"
+              strokeLinecap="butt"
             />
           </g>
 
           {/* Marquage discret */}
-          <text
-            x="320"
-            y="438"
-            textAnchor="middle"
-            fontSize="17"
-            letterSpacing="7"
-            fontWeight="600"
-            fill={logoColor}
-            opacity="0.55"
-          >
-            AMYREL
-          </text>
         </svg>
       </div>
 
@@ -232,3 +216,4 @@ export default function BoitierSimulator() {
     </section>
   );
 }
+
