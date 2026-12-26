@@ -1,193 +1,287 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
 export default function BoitierSimulator() {
-  const [color, setColor] = useState("black");
-  const white = color === "white";
+  const [color, setColor] = useState<"black" | "white">("black");
 
-  const body = white ? "#e8e8e8" : "#171717";
-  const bodyDark = white ? "#bdbdbd" : "#080808";
-  const edge = white ? "#ffffff" : "#484848";
-  const logo = "#ffffff";
+  const white = color === "white";
+  const body = white ? "#e9e9e7" : "#171819";
+  const bodySide = white ? "#c9c9c7" : "#090a0b";
+  const top = white ? "#f5f5f3" : "#202122";
+  const edge = white ? "#ffffff" : "#55585b";
+  const led = white ? "#ffffff" : "#eaf3ff";
+  const logo = white ? "#ffffff" : "#f8fbff";
+  const shadow = white ? "#777777" : "#000000";
 
   return (
-    <section className="amyrel-simulator" id="boitier">
-      <div className="simulator-heading">
-        <span className="simulator-eyebrow">AMYREL / HARDWARE</span>
-        <h2>La cellule <span>AMYREL.</span></h2>
-        <p>Une intelligence personnelle. Un objet pensé dans les moindres détails.</p>
+    <div className="amyrel-final-layout">
+      <div className="amyrel-final-stage">
+        <svg
+          viewBox="0 0 900 650"
+          role="img"
+          aria-label={`Boîtier AMYREL finition ${white ? "blanche" : "noire"}`}
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ width: "100%", height: "100%", overflow: "visible" }}
+        >
+          <defs>
+            <linearGradient id="amyrelBody" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0" stopColor={body} />
+              <stop offset="0.55" stopColor={bodySide} />
+              <stop offset="1" stopColor={shadow} />
+            </linearGradient>
+
+            <linearGradient id="amyrelTop" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0" stopColor={top} />
+              <stop offset="1" stopColor={body} />
+            </linearGradient>
+
+            <linearGradient id="amyrelFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor={body} />
+              <stop offset="1" stopColor={bodySide} />
+            </linearGradient>
+
+            <filter id="amyrelGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="7" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <filter id="amyrelShadow" x="-40%" y="-40%" width="180%" height="200%">
+              <feGaussianBlur stdDeviation="22" />
+            </filter>
+          </defs>
+
+          {/* Ombre au sol */}
+          <ellipse
+            cx="455"
+            cy="490"
+            rx="280"
+            ry="48"
+            fill="#000"
+            opacity=".48"
+            filter="url(#amyrelShadow)"
+          />
+
+          {/* Corps inférieur : épaisseur du boîtier */}
+          <path
+            d="M190 240
+               Q172 211 205 193
+               L505 113
+               Q546 102 571 132
+               L704 282
+               Q728 311 694 335
+               L389 433
+               Q350 446 321 417
+               Z"
+            fill="url(#amyrelBody)"
+            stroke={edge}
+            strokeWidth="2"
+          />
+
+          {/* Face avant */}
+          <path
+            d="M321 417
+               Q350 446 389 433
+               L694 335
+               L694 405
+               Q693 431 666 441
+               L390 530
+               Q352 541 321 512
+               Z"
+            fill="url(#amyrelFront)"
+            stroke={edge}
+            strokeWidth="1.5"
+          />
+
+          {/* Face latérale gauche */}
+          <path
+            d="M190 240
+               L321 417
+               L321 512
+               Q292 487 277 466
+               L177 327
+               Q160 300 171 270
+               Z"
+            fill={bodySide}
+            stroke={edge}
+            strokeWidth="1.5"
+          />
+
+          {/* Ligne lumineuse périphérique */}
+          <path
+            d="M190 240
+               Q172 211 205 193
+               L505 113
+               Q546 102 571 132
+               L704 282
+               Q728 311 694 335
+               L389 433
+               Q350 446 321 417
+               L190 240"
+            fill="none"
+            stroke={led}
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity=".95"
+            filter="url(#amyrelGlow)"
+          />
+
+          <path
+            d="M190 240
+               Q172 211 205 193
+               L505 113
+               Q546 102 571 132
+               L704 282
+               Q728 311 694 335
+               L389 433
+               Q350 446 321 417
+               L190 240"
+            fill="none"
+            stroke={led}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Dessus arrondi */}
+          <path
+            d="M190 240
+               Q172 211 205 193
+               L505 113
+               Q546 102 571 132
+               L704 282
+               Q728 311 694 335
+               L389 433
+               Q350 446 321 417
+               Z"
+            fill="url(#amyrelTop)"
+            stroke={edge}
+            strokeWidth="2"
+          />
+
+          {/* Reflet doux sur le dessus */}
+          <path
+            d="M215 205 Q225 190 255 183 L503 119"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="2"
+            opacity=".13"
+            strokeLinecap="round"
+          />
+
+          {/* Logo AMYREL lumineux */}
+          <path
+            d="M430 290 L465 226 L530 264"
+            fill="none"
+            stroke={logo}
+            strokeWidth="11"
+            strokeLinecap="butt"
+            strokeLinejoin="miter"
+            filter="url(#amyrelGlow)"
+          />
+          <path
+            d="M430 290 L465 226 L530 264"
+            fill="none"
+            stroke={logo}
+            strokeWidth="8"
+            strokeLinecap="butt"
+            strokeLinejoin="miter"
+          />
+
+          {/* Aérations sur le côté gauche */}
+          <g transform="rotate(-29 245 340)" opacity=".85">
+            <rect x="225" y="315" width="7" height="23" rx="3.5" fill="#030405" />
+            <rect x="247" y="315" width="7" height="23" rx="3.5" fill="#030405" />
+            <rect x="269" y="315" width="7" height="23" rx="3.5" fill="#030405" />
+          </g>
+
+          {/* Voyant frontal */}
+          <rect
+            x="505"
+            y="443"
+            width="44"
+            height="9"
+            rx="4.5"
+            fill={led}
+            filter="url(#amyrelGlow)"
+          />
+          <rect
+            x="505"
+            y="443"
+            width="44"
+            height="7"
+            rx="3.5"
+            fill={led}
+          />
+
+          {/* Port USB-C */}
+          <rect
+            x="493"
+            y="476"
+            width="69"
+            height="19"
+            rx="9.5"
+            fill="#030405"
+            stroke={white ? "#777" : "#777b80"}
+            strokeWidth="2"
+          />
+          <rect
+            x="501"
+            y="481"
+            width="53"
+            height="9"
+            rx="4.5"
+            fill="#111315"
+            stroke="#55595d"
+            strokeWidth="1"
+          />
+
+          {/* Petit reflet sur la tranche */}
+          <path
+            d="M393 526 Q420 529 448 518"
+            fill="none"
+            stroke="#ffffff"
+            opacity=".12"
+            strokeWidth="2"
+          />
+        </svg>
       </div>
 
-      <div className="amyrel-final-layout">
-        <div className="amyrel-final-stage">
-          <div className="amyrel-final-light" />
-
-          <svg
-            className="amyrel-final-device"
-            viewBox="0 0 900 650"
-            role="img"
-            aria-label={`Boîtier AMYREL finition ${white ? "blanche" : "noire"}`}
+      <div className="amyrel-final-controls">
+        <p>CHOISISSEZ VOTRE FINITION</p>
+        <div className="amyrel-color-buttons">
+          <button
+            type="button"
+            onClick={() => setColor("black")}
+            aria-pressed={!white}
+            className={!white ? "active" : ""}
           >
-            <defs>
-              <linearGradient id="amyTop" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor={white ? "#ffffff" : "#454545"} />
-                <stop offset="48%" stopColor={body} />
-                <stop offset="100%" stopColor={bodyDark} />
-              </linearGradient>
-
-              <linearGradient id="amyFront" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={white ? "#dedede" : "#292929"} />
-                <stop offset="100%" stopColor={white ? "#a9a9a9" : "#080808"} />
-              </linearGradient>
-
-              <linearGradient id="amySide" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor={white ? "#d6d6d6" : "#292929"} />
-                <stop offset="100%" stopColor={white ? "#999999" : "#050505"} />
-              </linearGradient>
-
-              <filter id="amyShadow" x="-40%" y="-50%" width="180%" height="200%">
-                <feGaussianBlur stdDeviation="24" />
-              </filter>
-
-              <filter id="amyGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="6" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Ombre au sol */}
-            <ellipse cx="450" cy="530" rx="300" ry="48"
-              fill="#000000" opacity=".45" filter="url(#amyShadow)" />
-
-            {/* Corps inférieur et profondeur */}
-            <path
-              d="M170 245 Q170 210 205 194 L635 91 Q674 81 705 109 L790 187 Q816 211 816 244 L816 350 Q816 382 783 399 L477 506 Q444 518 410 505 L181 413 Q151 400 151 365 L151 276 Q151 256 170 245Z"
-              fill="url(#amySide)"
-              stroke={edge}
-              strokeWidth="3"
-            />
-
-            {/* Face avant */}
-            <path
-              d="M151 300 L450 407 L816 277 L816 350 Q816 382 783 399 L477 506 Q444 518 410 505 L181 413 Q151 400 151 365Z"
-              fill="url(#amyFront)"
-              stroke={edge}
-              strokeWidth="2"
-            />
-
-            {/* Dessus carré arrondi */}
-            <path
-              d="M177 206 Q177 178 207 165 L625 65 Q665 54 695 81 L787 164 Q814 188 814 218 Q814 247 783 261 L477 374 Q444 387 410 374 L184 286 Q151 274 151 244 Q151 219 177 206Z"
-              fill="url(#amyTop)"
-              stroke={edge}
-              strokeWidth="3"
-            />
-
-            {/* Bord lumineux périphérique */}
-            <path
-              d="M177 206 Q177 178 207 165 L625 65 Q665 54 695 81 L787 164 Q814 188 814 218"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="5"
-              opacity=".85"
-              filter="url(#amyGlow)"
-            />
-
-            <path
-              d="M151 244 Q151 274 184 286 L410 374 Q444 387 477 374 L783 261 Q814 247 814 218"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="5"
-              opacity=".95"
-              filter="url(#amyGlow)"
-            />
-
-            {/* Reflet de surface */}
-            <path
-              d="M210 197 L626 96 Q657 89 680 109"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="2"
-              opacity=".18"
-            />
-
-            {/* Logo lumineux */}
-            <path
-              d="M420 251 L464 181 L510 222"
-              fill="none"
-              stroke={logo}
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#amyGlow)"
-            />
-
-            {/* Petit détail central */}
-            <circle cx="465" cy="254" r="4" fill="#ffffff" opacity=".8" />
-
-            {/* Voyant frontal */}
-            <rect x="530" y="426" width="49" height="8" rx="4"
-              fill="#ffffff" filter="url(#amyGlow)" />
-
-            {/* Port USB-C */}
-            <rect x="523" y="458" width="64" height="21" rx="10"
-              fill="#080808" stroke="#777777" strokeWidth="2" />
-            <rect x="538" y="465" width="34" height="5" rx="2.5"
-              fill="#777777" />
-
-            {/* Aérations sur le côté */}
-            {[0, 1, 2].map((n) => (
-              <ellipse
-                key={n}
-                cx={205 + n * 24}
-                cy={352 + n * 9}
-                rx="4"
-                ry="10"
-                fill={white ? "#777777" : "#050505"}
-                opacity=".85"
-              />
-            ))}
-          </svg>
-
-          <span className="amyrel-final-caption">AMYREL — PERSONAL INTELLIGENCE</span>
+            <span className="color-dot black-dot" />
+            Noir
+          </button>
+          <button
+            type="button"
+            onClick={() => setColor("white")}
+            aria-pressed={white}
+            className={white ? "active" : ""}
+          >
+            <span className="color-dot white-dot" />
+            Blanc
+          </button>
         </div>
-
-        <div className="amyrel-final-controls">
-          <span className="control-label">CHOISISSEZ VOTRE FINITION</span>
-
-          <div className="amyrel-final-buttons">
-            <button
-              className={white ? "" : "active"}
-              onClick={() => setColor("black")}
-              aria-pressed={!white}
-            >
-              <span className="amyrel-swatch amyrel-black" />
-              Noir
-            </button>
-
-            <button
-              className={white ? "active" : ""}
-              onClick={() => setColor("white")}
-              aria-pressed={white}
-            >
-              <span className="amyrel-swatch amyrel-white" />
-              Blanc
-            </button>
-          </div>
-
-          <div className="amyrel-final-selected">
-            <span>FINITION SÉLECTIONNÉE</span>
-            <strong>{white ? "White Edition" : "Black Edition"}</strong>
-          </div>
-
-          <p>Un objet compact, minimaliste et conçu pour accompagner votre quotidien.</p>
-          <small>CONCEPT EN DÉVELOPPEMENT</small>
+        <div className="amyrel-final-selection">
+          <small>FINITION SÉLECTIONNÉE</small>
+          <strong>{white ? "White Edition" : "Black Edition"}</strong>
+          <span>
+            Un objet compact, minimaliste et conçu pour accompagner votre quotidien.
+          </span>
         </div>
+        <small className="amyrel-concept-label">CONCEPT EN DÉVELOPPEMENT</small>
       </div>
-    </section>
+    </div>
   );
 }
