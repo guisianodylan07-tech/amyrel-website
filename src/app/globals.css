@@ -1,4 +1,5 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --bg: #050608;
@@ -1081,3 +1082,22 @@ main { overflow: hidden; }
     gap: 15px;
   }
 }
+
+/* AMYREL TYPOGRAPHY START */
+body {
+    font-family: 'Manrope', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+button,
+.primary-button,
+.header-button,
+.back-top,
+.brand,
+.footer-brand,
+.feature-card h3,
+.ecosystem-card h3,
+.pillar h3 {
+    font-family: 'Space Grotesk', sans-serif !important;
+}
+/* AMYREL TYPOGRAPHY END */
