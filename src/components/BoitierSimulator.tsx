@@ -139,20 +139,14 @@ export default function BoitierSimulator() {
           {/* Logo bleu lumineux central */}
           <g filter="url(#amyrel-glow)">
             <path
-              d="M251 373 L320 226 L389 373"
+              d="M259 373 L320 226 L381 373"
               fill="none"
               stroke="#79AEFF"
               strokeWidth="19"
               strokeLinecap="butt"
               strokeLinejoin="miter"
             />
-            <path
-              d="M277 320 L363 320"
-              fill="none"
-              stroke="#79AEFF"
-              strokeWidth="13"
-              strokeLinecap="butt"
-            />
+
           </g>
 
           {/* Marquage discret */}
@@ -216,4 +210,5 @@ export default function BoitierSimulator() {
     </section>
   );
 }
+
 
