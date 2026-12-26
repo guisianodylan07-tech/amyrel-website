@@ -567,3 +567,102 @@ main { overflow: hidden; }
     padding: 45px 0;
   }
 }
+
+/* AMYREL — REFINEMENT DU BOITIER */
+@media (min-width: 761px) {
+  .simulator-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.7fr);
+    gap: 55px;
+  }
+
+  .simulator-stage {
+    min-height: 620px;
+    border-radius: 30px;
+  }
+
+  .device-scene {
+    width: 220px;
+    height: 190px;
+    zoom: 1.45;
+  }
+
+  .device-top {
+    width: 220px;
+    height: 190px;
+    border-radius: 38px;
+    transform: translateZ(27px);
+    box-shadow:
+      inset 0 2px 8px rgba(255,255,255,.18),
+      0 0 25px rgba(255,255,255,.08);
+  }
+
+  .device-top::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 33px;
+    border: 1px solid rgba(255,255,255,.08);
+    pointer-events: none;
+  }
+
+  .device-front {
+    width: 220px;
+    height: 54px;
+    top: 190px;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 0 13px rgba(255,255,255,.08);
+  }
+
+  .device-side {
+    width: 54px;
+    height: 190px;
+    left: 220px;
+    border-radius: 0 20px 20px 0;
+  }
+
+  .device-logo {
+    font-size: 68px;
+    text-shadow: 0 0 12px white, 0 0 25px white;
+  }
+
+  .device-light {
+    height: 5px;
+    box-shadow: 0 0 12px white, 0 0 25px white;
+  }
+
+  .device-port {
+    width: 31px;
+    height: 11px;
+  }
+
+  .device-shadow {
+    width: 310px;
+    height: 85px;
+    filter: blur(28px);
+    transform: translateY(120px) rotateX(65deg);
+  }
+
+  .simulator-heading h2 {
+    font-size: clamp(38px, 4vw, 58px);
+  }
+}
+
+/* VERSION MOBILE CONSERVEE */
+@media (max-width: 760px) {
+  .device-scene {
+    zoom: 1;
+  }
+
+  .device-top {
+    width: 220px;
+    height: 190px;
+  }
+
+  .device-front {
+    top: 190px;
+  }
+
+  .device-side {
+    height: 190px;
+  }
+}
