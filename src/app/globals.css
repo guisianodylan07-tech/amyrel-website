@@ -666,3 +666,97 @@ main { overflow: hidden; }
     height: 190px;
   }
 }
+
+/* AMYREL — PRESENTATION PHOTO */
+.amyrel-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(230px, .7fr);
+  align-items: center;
+  gap: 45px;
+  margin-top: 35px;
+}
+
+.amyrel-product-image {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #101010;
+}
+
+.amyrel-product-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: opacity .25s ease;
+}
+
+.amyrel-product-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.amyrel-color-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.amyrel-color-buttons button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #151515;
+  color: white;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.amyrel-color-buttons button.active {
+  border-color: white;
+  box-shadow: 0 0 0 1px white;
+}
+
+.amyrel-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #777;
+}
+
+.black-swatch { background: #080808; }
+.white-swatch { background: #f5f5f5; }
+
+.amyrel-finish-name {
+  font-size: 19px;
+  color: white;
+}
+
+.amyrel-product-controls small {
+  color: #888;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .amyrel-product {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .amyrel-product-image {
+    border-radius: 14px;
+  }
+
+  .amyrel-product-controls {
+    align-items: center;
+    text-align: center;
+  }
+
+  .amyrel-color-buttons {
+    justify-content: center;
+  }
+}
