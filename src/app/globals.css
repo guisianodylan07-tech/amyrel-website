@@ -1384,3 +1384,113 @@ button:hover {
 }
 
 /* AMYREL PREMIUM DESIGN END */
+
+/* AMYREL PREMIUM 2.0 START */
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(15, 55, 105, 0.13), transparent 55%),
+        #05070c;
+}
+
+.header {
+    background: rgba(5, 9, 17, 0.82);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(110, 170, 255, 0.14);
+    transition: background 0.3s ease;
+}
+
+.hero h1 {
+    letter-spacing: -0.045em;
+    text-shadow: 0 0 45px rgba(65, 145, 255, 0.18);
+}
+
+.hero-glow {
+    filter: blur(12px);
+    opacity: 0.8;
+}
+
+.cell-core {
+    filter: drop-shadow(0 0 25px rgba(55, 145, 255, 0.25));
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.cell-core:hover {
+    transform: scale(1.035);
+    filter: drop-shadow(0 0 42px rgba(70, 165, 255, 0.4));
+}
+
+.cell-inner {
+    box-shadow:
+        0 0 35px rgba(60, 145, 255, 0.18),
+        inset 0 0 35px rgba(100, 175, 255, 0.12);
+}
+
+.header-button {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header-button:hover {
+    transform: translateY(-2px);
+}
+
+.feature-card,
+.pillar {
+    border: 1px solid rgba(125, 175, 235, 0.15);
+    background: linear-gradient(
+        145deg,
+        rgba(20, 32, 52, 0.72),
+        rgba(7, 12, 22, 0.82)
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover,
+.pillar:hover {
+    transform: translateY(-5px);
+    border-color: rgba(100, 170, 255, 0.38);
+    box-shadow: 0 18px 55px rgba(20, 90, 180, 0.13);
+}
+
+.morph-ring {
+    filter: drop-shadow(0 0 15px rgba(60, 145, 255, 0.2));
+}
+
+.morph-symbol {
+    text-shadow: 0 0 25px rgba(80, 160, 255, 0.3);
+}
+
+.footer {
+    border-top: 1px solid rgba(125, 175, 235, 0.12);
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        letter-spacing: -0.025em;
+    }
+
+    .feature-card:hover,
+    .pillar:hover {
+        transform: none;
+    }
+
+    .header {
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* AMYREL PREMIUM 2.0 END */
+
