@@ -760,3 +760,143 @@ main { overflow: hidden; }
     justify-content: center;
   }
 }
+
+/* AMYREL - illustration numérique */
+.amyrel-digital-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, .7fr);
+  align-items: center;
+  gap: 35px;
+  width: 100%;
+}
+
+.amyrel-digital-stage {
+  min-width: 0;
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at center, #292929 0%, #111 65%, #080808 100%);
+  padding: 20px;
+}
+
+.amyrel-digital-device {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 25px 22px rgba(0,0,0,.25));
+}
+
+.amyrel-digital-caption {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: -5px;
+}
+
+.amyrel-digital-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.amyrel-digital-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.amyrel-digital-buttons button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.amyrel-digital-buttons button.active {
+  border-color: #fff;
+  background: rgba(255,255,255,.09);
+}
+
+.amyrel-digital-buttons button:hover {
+  border-color: #aaa;
+}
+
+.amyrel-digital-buttons .swatch {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #777;
+}
+
+.amyrel-digital-buttons .black-swatch {
+  background: #111;
+}
+
+.amyrel-digital-buttons .white-swatch {
+  background: #fff;
+}
+
+.amyrel-digital-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+}
+
+.amyrel-digital-selected span,
+.amyrel-digital-note {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.amyrel-digital-selected strong {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.amyrel-digital-note {
+  max-width: 300px;
+}
+
+@media (max-width: 760px) {
+  .amyrel-digital-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .amyrel-digital-stage {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .amyrel-digital-device {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .amyrel-digital-controls {
+    align-items: center;
+    text-align: center;
+  }
+
+  .amyrel-digital-buttons {
+    justify-content: center;
+  }
+
+  .amyrel-digital-note {
+    max-width: 100%;
+  }
+}
